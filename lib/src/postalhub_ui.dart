@@ -1,5 +1,5 @@
 // Custom UI Element files
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 //Custom UI Element Settings
 int mainRadius = 15;

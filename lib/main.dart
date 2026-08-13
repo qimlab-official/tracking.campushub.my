@@ -1,7 +1,7 @@
 //INTERNAL PACKAGE
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 //import 'package:postalhub_tracker/src/auth_services/auth_snapshot.dart';
 import 'package:postalhub_tracker/src/components/theme_manager.dart';

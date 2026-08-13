@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:markdown_widget/widget/markdown_block.dart';
 import 'package:postalhub_tracker/pages/reward_system/deal/redeem_page.dart';
 import 'package:postalhub_tracker/src/ui_components/filled_mdx_button.dart';

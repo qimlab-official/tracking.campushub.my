@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:postalhub_tracker/pages/reward_system/deal/viewer.dart';
 import 'package:shimmer/shimmer.dart';

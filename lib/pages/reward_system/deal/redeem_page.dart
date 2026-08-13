@@ -1,5 +1,5 @@
 // ignore_for_file: use_build_context_synchronously, deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:postalhub_tracker/src/ui_components/gradient_background.dart';
 import 'package:action_slider/action_slider.dart';
 import 'package:url_launcher/url_launcher.dart';

@@ -1,6 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:postalhub_tracker/pages/more/about/about_main.dart';
 import 'package:postalhub_tracker/pages/more/settings/appearance/appearance_main.dart';
 import 'package:postalhub_tracker/pages/more/settings/language/language_main.dart';
