@@ -1,80 +1,84 @@
-//INTERNAL PACKAGE
 import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:material_ui/material_ui.dart';
-
-//import 'package:postalhub_tracker/src/auth_services/auth_snapshot.dart';
-import 'package:postalhub_tracker/src/components/theme_manager.dart';
-import 'package:postalhub_tracker/src/navigator/navigator_sevices.dart';
-import 'package:flutter/foundation.dart';
-import 'firebase_options.dart';
-import 'package:postalhub_tracker/src/postalhub_ui.dart';
-
-//EXTERNAL PACKAGE
-import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:dynamic_color/dynamic_color.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:postalhub_tracker/firebase_options.dart';
+import 'package:postalhub_tracker/pages/search_inventory/search_inventory.dart';
 
-final themeManager = ThemeManager();
-
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseAppCheck.instance.activate(
-    providerWeb:
-        ReCaptchaV3Provider('6Lf7J_IsAAAAAD7ZVJ9Bi2gTU7JlHPS_zTI_8NeP'),
-  );
 
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
+  try {
+    await FirebaseAppCheck.instance.activate(
+      providerWeb: ReCaptchaV3Provider(
+        '6Lf7J_IsAAAAAD7ZVJ9Bi2gTU7JlHPS_zTI_8NeP',
+      ),
+    );
+  } catch (error) {
+    debugPrint('App Check activation skipped: $error');
+  }
 
-  runApp(MyApp(themeManager));
+  runApp(const CampusHubTrackingApp());
 }
 
-class MyApp extends StatelessWidget {
-  final ThemeManager themeManager;
-  const MyApp(this.themeManager, {super.key});
+class CampusHubTrackingApp extends StatefulWidget {
+  const CampusHubTrackingApp({super.key});
+
+  @override
+  State<CampusHubTrackingApp> createState() => _CampusHubTrackingAppState();
+}
+
+class _CampusHubTrackingAppState extends State<CampusHubTrackingApp> {
+  ThemeMode _themeMode = ThemeMode.system;
+
+  void _toggleTheme(Brightness currentBrightness) {
+    setState(() {
+      _themeMode = currentBrightness == Brightness.dark
+          ? ThemeMode.light
+          : ThemeMode.dark;
+    });
+  }
+
+  ThemeData _buildTheme(Brightness brightness) {
+    final bool isDark = brightness == Brightness.dark;
+    final ColorScheme colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF355999),
+      brightness: brightness,
+      surface: isDark ? const Color(0xFF0E1117) : const Color(0xFFF7F8FC),
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      fontFamily: 'GoogleSans',
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: colorScheme.surface,
+      dividerTheme: DividerThemeData(
+        color: colorScheme.outlineVariant.withValues(alpha: 0.45),
+        thickness: 1,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return DynamicColorBuilder(
-      builder: (ColorScheme? dynamicLight, ColorScheme? dynamicDark) {
-        final ColorScheme lightScheme = dynamicLight ?? lightColorScheme;
-        final ColorScheme darkScheme = dynamicDark ?? darkColorScheme;
-
-        return ValueListenableBuilder<ThemeMode>(
-          valueListenable: themeManager,
-          builder: (context, themeMode, _) {
-            return MaterialApp(
-              title: "Campus Hub | Parcel Tracker Mini App",
-              theme: ThemeData(
-                colorScheme: lightScheme,
-                useMaterial3: true,
-                textTheme: GoogleFonts.nunitoTextTheme(),
-              ),
-              darkTheme: ThemeData(
-                colorScheme: darkScheme,
-                useMaterial3: true,
-                textTheme: GoogleFonts.nunitoTextTheme().apply(
-                  bodyColor: darkScheme.onSurface,
-                  displayColor: darkScheme.onSurface,
-                ),
-              ),
-              themeMode: themeMode,
-              debugShowCheckedModeBanner: false,
-              home: NavigatorServices(),
-            );
-          },
-        );
-      },
+    return MaterialApp(
+      title: 'Tracking | Campus Hub',
+      debugShowCheckedModeBanner: false,
+      theme: _buildTheme(Brightness.light),
+      darkTheme: _buildTheme(Brightness.dark),
+      themeMode: _themeMode,
+      home: SearchInventory(
+        onToggleTheme: _toggleTheme,
+      ),
     );
   }
 }

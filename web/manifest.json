@@ -1,11 +1,11 @@
 {
-    "name": "Campus Hub | Parcel Tracker",
-    "short_name": "Campus Hub | Tracker",
+    "name": "Tracking | Campus Hub",
+    "short_name": "Campus Hub",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Campus Hub | Parcel Tracker Mini App",
+    "background_color": "#F7F8FC",
+    "theme_color": "#355999",
+    "description": "Campus Hub | Parcel Tracking Web App",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

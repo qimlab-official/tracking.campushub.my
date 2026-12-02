@@ -30,6 +30,10 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 
+# Ignore all build outputs except build/web
+/build/*
+!/build/web/
+
 # Symbolication related
 app.*.symbols
 
