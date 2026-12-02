@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:postalhub_tracker/pages/home/home_widgets/newsletter/widget_homescreen.dart';
 import 'package:postalhub_tracker/pages/home/home_widgets/carousel/carousel_ads.dart';
 import 'package:postalhub_tracker/pages/home/home_widgets/quickaction_widget.dart';
-import 'package:postalhub_tracker/pages/home/home_widgets/greetings.dart';
 import 'package:postalhub_tracker/pages/reward_system/deal/deal_widgets/all_deal.dart';
 
 class HomePage extends StatefulWidget {
@@ -19,11 +18,6 @@ class _HomePageState extends State<HomePage> {
       children: [
         Column(
           children: [
-            Padding(
-                padding: EdgeInsets.fromLTRB(15, 20, 15, 0),
-                child: ClipRRect(
-                  child: SizedBox(width: 600, child: Greetings()),
-                )),
             Padding(
               padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
               child: SizedBox(

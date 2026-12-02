@@ -24,7 +24,7 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await FirebaseAppCheck.instance.activate(
-    webProvider:
+    providerWeb:
         ReCaptchaV3Provider('6Lf7J_IsAAAAAD7ZVJ9Bi2gTU7JlHPS_zTI_8NeP'),
   );
 
